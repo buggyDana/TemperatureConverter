@@ -24,6 +24,7 @@ public class TemperatureConverter {
 
         System.out.println("1. Celsius to Fahrenheit");
         System.out.println("2. Fahrenheit to Celsius");
+        System.out.println("3. Celsius to Kelvin");
 
         System.out.print("Choose an option: ");
         int choice = input.nextInt();
@@ -43,7 +44,12 @@ public class TemperatureConverter {
 
             System.out.println("Result: " + result + " Celsius");
 
-        } else {
+        } else if ( choice == 3){
+            double result = temperature + 273.15;
+            System.out.println("Result: " + result + " Kelvin");
+        
+        }
+        else {
 
             System.out.println("Invalid choice!");
 
