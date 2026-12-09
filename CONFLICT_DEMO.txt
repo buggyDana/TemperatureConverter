@@ -1,1 +1,5 @@
+<<<<<<< HEAD
 This file was created in the kelvin branch
+=======
+This file was created in the history branch.
+>>>>>>> feature/history

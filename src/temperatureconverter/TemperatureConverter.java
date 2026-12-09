@@ -4,7 +4,7 @@
  */
 package temperatureconverter;
 
- 
+ import java.util.ArrayList;
  import java.util.Scanner;
 public class TemperatureConverter {
 
@@ -16,7 +16,11 @@ public class TemperatureConverter {
 
     public static void main(String[] args) {
 
+
+
         Scanner input = new Scanner(System.in);
+
+        ArrayList<String> history = new ArrayList<>();
 
         System.out.println("================================");
         System.out.println("     TEMPERATURE CONVERTER");
@@ -27,20 +31,47 @@ public class TemperatureConverter {
         System.out.println("3. Celsius to Kelvin");
 
         System.out.print("Choose an option: ");
+
+        if (!input.hasNextInt()) {
+            System.out.println("Invalid choice!");
+            input.close();
+            return;
+        }
+
         int choice = input.nextInt();
 
+        if (choice < 1 || choice > 3) {
+            System.out.println("Invalid choice!");
+            input.close();
+            return;
+        }
+
         System.out.print("Enter temperature: ");
+
+        if (!input.hasNextDouble()) {
+            System.out.println("Invalid temperature!");
+            input.close();
+            return;
+        }
+
         double temperature = input.nextDouble();
+        double result;
 
         if (choice == 1) {
 
-            double result = (temperature * 9 / 5) + 32;
+            result = (temperature * 9 / 5) + 32;
+
+            history.add(temperature + " Celsius = "
+                    + result + " Fahrenheit");
 
             System.out.println("Result: " + result + " Fahrenheit");
 
         } else if (choice == 2) {
 
-            double result = (temperature - 32) * 5 / 9;
+            result = (temperature - 32) * 5 / 9;
+
+            history.add(temperature + " Fahrenheit = "
+                    + result + " Celsius");
 
             System.out.println("Result: " + result + " Celsius");
 
@@ -51,13 +82,21 @@ public class TemperatureConverter {
         }
         else {
 
-            System.out.println("Invalid choice!");
+            System.out.println("Kelvin conversion will be added after merging.");
+            input.close();
+            return;
+        }
 
+        System.out.println("\nConversion History:");
+
+        for (String item : history) {
+            System.out.println(item);
         }
 
         input.close();
     }
 }
+
 
     
     
